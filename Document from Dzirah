@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Harian Frida — Team Influence (QYOKAZU &amp; OATCAK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<style>
+  :root {
+    --bg-canvas: #fcf6f8;
+    --surface: #ffffff;
+    --rose-50: #fdf2f8;
+    --rose-100: #fce7f3;
+    --rose-200: #fbcfe8;
+    --rose-600: #db2777;
+    --rose-700: #be185d;
+    --ink: #221620;
+    --muted: #6e5a68;
+    --border: #f1dce6;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.015em;
+  }
+  .card-shadow {
+    box-shadow: 0 1px 2px rgba(190, 24, 93, 0.04), 0 8px 24px -12px rgba(190, 24, 93, 0.12);
+  }
+  .task-check {
+    accent-color: #be185d;
+  }
+  .dropzone {
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .dropzone.drag-over {
+    border-color: #be185d;
+    background-color: #fce7f3;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .chev {
+    transform: rotate(180deg);
+  }
+  .chev {
+    transition: transform 0.16s ease;
+  }
+  .sheet-preview table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    background: #ffffff;
+  }
+  .sheet-preview th, .sheet-preview td {
+    border: 1px solid #f1dce6;
+    padding: 7px 10px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .sheet-preview tr:first-child td,
+  .sheet-preview th {
+    background: #fdf2f8;
+    font-weight: 600;
+    color: #831843;
+  }
+  .docx-preview {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #221620;
+  }
+  .docx-preview h1 { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+  .docx-preview h2 { font-size: 17px; font-weight: 700; margin: 16px 0 8px; }
+  .docx-preview p { margin: 0 0 10px; }
+  .docx-preview ul, .docx-preview ol { margin: 0 0 10px; padding-left: 20px; }
+  .docx-preview table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; }
+  .docx-preview td, .docx-preview th { border: 1px solid #e5ced9; padding: 6px 8px; }
+  .docx-preview img { max-width: 100%; height: auto; border-radius: 8px; }
+</style>
+</head>
+<body class="antialiased selection:bg-pink-100 selection:text-pink-900">
+  <div class="max-w-xl mx-auto px-4 pt-5 pb-16 sm:px-5 sm:pt-7">
+
+    <!-- Header Card -->
+    <header class="bg-white rounded-2xl p-5 border border-[#f1dce6] card-shadow mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3.5 min-w-0">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-pink-600 to-rose-700 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700">Team Influence · Bulan 1</span>
+              <span class="px-2 py-0.5 rounded bg-pink-50 border border-pink-200/80 text-[10px] font-bold text-pink-800">QYOKAZU</span>
+              <span class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200/80 text-[10px] font-bold text-rose-800">OATCAK</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#221620] leading-tight">Misi Harian Frida</h1>
+            <p class="text-xs sm:text-sm text-[#6e5a68] mt-0.5">Checklist kerja 20 hari, bukti dokumen, evaluasi live, dan laporan harian.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall 20-day Progress -->
+      <div class="mt-4 pt-3.5 border-t border-[#f6e8ef]">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-medium text-[#6e5a68]">Hari tuntas (checklist + bukti kerja)</span>
+          <span id="overall-days-text" class="font-bold text-pink-700 tabular-nums">0 / 20 hari</span>
+        </div>
+        <div class="w-full h-2 bg-pink-100 rounded-full overflow-hidden">
+          <div id="overall-days-bar" class="h-full bg-pink-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Simple 2-Tab Bar -->
+    <nav class="grid grid-cols-2 bg-white p-1 rounded-xl border border-[#f1dce6] card-shadow mb-4 gap-1" aria-label="Navigasi utama">
+      <button id="tab-daily" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-pink-700 text-white">
+        Misi Harian
+      </button>
+      <button id="tab-targets" type="button" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[#6e5a68] hover:bg-pink-50">
+        Target &amp; Dokumen <span id="tab-files-count" class="ml-0.5 text-[11px] opacity-80 tabular-nums">(0)</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: MISI HARIAN -->
+    <section id="view-daily" class="space-y-4">
+
+      <!-- 20-Day Picker Card (Clean 5x4 Grid by Week) -->
+      <div class="bg-white rounded-2xl p-4 border border-[#f1dce6] card-shadow">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-sm font-bold text-[#221620]">Pilih Hari Kerja</h2>
+          <span class="text-[11px] text-[#6e5a68]">Minggu 1 – 4 (20 Hari)</span>
+        </div>
+        <div id="day-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
+      </div>
+
+      <!-- Active Day Summary Card -->
+      <div class="bg-white rounded-2xl p-5 border border-[#f1dce6] card-shadow">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span id="day-kicker" class="inline-block px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-800 border border-pink-200/70 text-[11px] font-bold uppercase tracking-wide mb-1.5"></span>
+            <h2 id="day-title" class="text-lg sm:text-xl font-bold text-[#221620] leading-snug"></h2>
+            <p class="text-xs text-[#6e5a68] mt-1">Output utama: <strong id="day-output" class="text-[#221620]"></strong></p>
+          </div>
+          <span id="day-pct-badge" class="px-2.5 py-1 rounded-lg bg-pink-100 text-pink-800 text-xs font-bold tabular-nums shrink-0">0%</span>
+        </div>
+
+        <div class="mt-3.5">
+          <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+            <div id="day-bar" class="h-full bg-pink-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="day-status-text" class="text-xs font-medium text-[#6e5a68] mt-2"></p>
+        </div>
+      </div>
+
+      <!-- Checklist Groups (Tugas Utama + 4 Rutinitas) -->
+      <div id="checklist-groups" class="space-y-3"></div>
+
+      <!-- Bukti Kerja (File Upload Dropzone + Data Live + Laporan Harian) -->
+      <div class="bg-white rounded-2xl p-5 border border-[#f1dce6] card-shadow space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-[#221620]">Bukti Kerja &amp; Upload Dokumen</h2>
+          <p class="text-xs text-[#6e5a68] mt-0.5">Unggah file dokumen, tabel, atau screenshot hasil kerja hari ini. Klik file untuk pratinjau &amp; unduh.</p>
+        </div>
+
+        <!-- Uploaded Files List for Active Day -->
+        <div id="day-files-list" class="space-y-2"></div>
+
+        <!-- Drag & Drop Upload Zone (File-only, no link box) -->
+        <label id="day-dropzone" class="dropzone block rounded-2xl border-2 border-dashed border-pink-200 hover:border-pink-400 bg-[#fdf2f8]/70 hover:bg-[#fdf2f8] px-4 py-6 text-center cursor-pointer">
+          <input id="file-upload-input" type="file" multiple class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ods,.png,.jpg,.jpeg,.webp,.gif,.svg,.txt,.md,.json,.pptx">
+          <div class="w-11 h-11 mx-auto rounded-full bg-white border border-pink-200 text-pink-700 flex items-center justify-center mb-2.5 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-[#221620]">Drag &amp; drop file ke sini atau klik untuk memilih</p>
+          <p class="text-xs text-[#6e5a68] mt-1">PDF · Excel / Spreadsheet (.xlsx, .csv) · Word (.docx) · Gambar (PNG, JPG)</p>
+        </label>
+
+        <!-- Catatan Kerja -->
+        <div class="pt-2 border-t border-[#f6e8ef]">
+          <label class="block text-xs font-semibold text-[#4a3644] mb-1.5" for="field-bukti">Ringkasan yang dikerjakan hari ini</label>
+          <textarea id="field-bukti" rows="2" placeholder="Contoh: Selesai riset 10 produk kompetitor QYOKAZU dan draf strategi..." class="w-full text-sm px-3 py-2.5 rounded-xl border border-[#ebd4df] focus:outline-none focus:border-pink-600 bg-white"></textarea>
+        </div>
+
+        <!-- Data Live Selling (Collapsible so screen stays clean & calm) -->
+        <details class="rounded-xl border border-[#f1dce6] bg-[#fdf9fb]" open>
+          <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none">
+            <div>
+              <span class="text-sm font-bold text-[#221620]">Data Live Selling Hari Ini</span>
+              <span class="block text-[11px] text-[#6e5a68]">Isi angka hasil live untuk hitung rasio &amp; evaluasi otomatis</span>
+            </div>
+            <svg class="chev w-4 h-4 text-pink-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+
+          <div class="px-4 pb-4 pt-1 space-y-3 border-t border-[#f5e6ed]">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-viewers">Viewers</label>
+                <input id="field-viewers" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-peak">Peak Viewers</label>
+                <input id="field-peak" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-klik">Klik Produk</label>
+                <input id="field-klik" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-komen">Komentar</label>
+                <input id="field-komen" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-terjual">Unit Terjual</label>
+                <input id="field-terjual" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-trx">Jumlah Pesanan</label>
+                <input id="field-trx" type="text" inputmode="numeric" placeholder="0" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-omzet">Omzet Live (Rp)</label>
+              <input id="field-omzet" type="text" inputmode="numeric" placeholder="Contoh: 1500000" class="w-full text-sm px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-live">Brand, Produk Terlaris &amp; Catatan Live</label>
+                <textarea id="field-live" rows="2" placeholder="Brand yang di-live, produk terlaris..." class="w-full text-xs px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6e5a68] mb-1" for="field-kendala">Kendala &amp; Rencana Besok</label>
+                <textarea id="field-kendala" rows="2" placeholder="Kendala stok/teknis & rencana besok..." class="w-full text-xs px-3 py-2 rounded-lg border border-[#ebd4df] bg-white focus:outline-none focus:border-pink-600"></textarea>
+              </div>
+            </div>
+
+            <!-- Auto Live Evaluation Result -->
+            <div id="eval-output" class="hidden rounded-xl bg-white border border-pink-200 p-3.5 text-xs text-[#3b2936] space-y-2"></div>
+
+            <button id="btn-eval-live" type="button" class="w-full py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-xs sm:text-sm font-semibold transition-colors">
+              Hitung Rasio &amp; Evaluasi Live Hari Ini
+            </button>
+          </div>
+        </details>
+
+        <!-- Copy Daily Report CTA -->
+        <div class="pt-1 space-y-2">
+          <button id="btn-copy-report" type="button" class="w-full py-3 px-4 rounded-xl bg-pink-700 hover:bg-pink-800 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span id="copy-report-label">Salin Laporan Hari Ini untuk Leader</span>
+          </button>
+          <textarea id="report-preview-box" rows="5" readonly class="hidden w-full text-xs font-mono px-3 py-2.5 rounded-xl border border-pink-200 bg-[#fdf9fb] text-[#3b2936]"></textarea>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center text-[#7d6876] px-2">
+        Data &amp; file tersimpan di perangkat/browser ini. Outreach affiliate ditangani oleh Leader.
+      </p>
+    </section>
+
+    <!-- VIEW 2: TARGET BULAN INI & REKAP DOKUMEN -->
+    <section id="view-targets" class="hidden space-y-4">
+
+      <!-- Target Bulan Ini (Editable Live Counters) -->
+      <div class="bg-white rounded-2xl p-5 border border-[#f1dce6] card-shadow">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-base font-bold text-[#221620]">Target Bulan Ini</h2>
+          <span class="px-2.5 py-0.5 rounded-md bg-pink-50 text-pink-800 text-[11px] font-semibold">Update manual angka progres</span>
+        </div>
+        <p class="text-xs text-[#6e5a68] mb-4">Angka otomatis ikut masuk saat Frida menyalin laporan harian.</p>
+        <div id="targets-list" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Rekap Semua Dokumen Bukti Kerja -->
+      <div class="bg-white rounded-2xl p-5 border border-[#f1dce6] card-shadow">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-[#221620]">Semua Dokumen Bukti Kerja</h2>
+            <p class="text-xs text-[#6e5a68] mt-0.5">Klik file mana saja untuk pratinjau langsung atau download.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-export" type="button" class="px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-xs font-semibold">
+              Export Backup
+            </button>
+            <label class="px-3 py-1.5 rounded-lg bg-white hover:bg-pink-50 text-[#3b2936] border border-[#e5ced9] text-xs font-semibold cursor-pointer">
+              Import
+              <input id="input-import" type="file" accept="application/json,.json" class="hidden">
+            </label>
+          </div>
+        </div>
+        <div id="all-files-repo" class="divide-y divide-[#f5e6ed]"></div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- UNIVERSAL DOCUMENT PREVIEW MODAL -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#221620]/60 backdrop-blur-[2px] p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl border border-[#f1dce6] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-[#f1dce6] bg-[#fdf9fb] flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0 flex items-center gap-2.5">
+          <span id="preview-ext-badge" class="px-2 py-0.5 rounded bg-pink-100 text-pink-800 text-[11px] font-bold uppercase shrink-0">FILE</span>
+          <div class="min-w-0">
+            <h3 id="preview-title" class="text-sm sm:text-base font-bold text-[#221620] truncate">Dokumen</h3>
+            <p id="preview-meta" class="text-[11px] text-[#6e5a68]"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-preview-download" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-700 hover:bg-pink-800 text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span>Download</span>
+          </button>
+          <button id="btn-preview-close" type="button" aria-label="Tutup pratinjau" class="w-8 h-8 rounded-lg border border-[#e8d3dd] bg-white hover:bg-pink-50 text-[#3b2936] flex items-center justify-center font-bold text-base">
+            ×
+          </button>
+        </div>
+      </div>
+
+      <div id="preview-sheet-tabs" class="hidden px-4 sm:px-5 py-2 border-b border-[#f1dce6] bg-white flex items-center gap-1.5 overflow-x-auto shrink-0"></div>
+      <div id="preview-body" class="flex-1 overflow-auto p-4 sm:p-6 bg-[#fcf6f8]"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-text" class="px-4 py-2 rounded-lg bg-[#221620] text-white text-xs font-medium shadow-md whitespace-nowrap"></div>
+  </div>
+
+<script>
+if (typeof pdfjsLib !== "undefined") {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+const DAYS = [
+  ["Product Knowledge QYOKAZU", "Pelajari semua varian|Pelajari keunggulan & manfaat|Catat harga jual, HPP, harga marketplace|Pahami batas diskon & margin bareng Leader/Finance|Catat min. 2 kompetitor|Buat daftar FAQ pembeli|Susun materi dasar live", "Product Knowledge QYOKAZU"],
+  ["Product Knowledge OATCAK", "Pelajari semua varian|Pahami freeze-dried & keunggulan|Catat berat, harga, HPP, ukuran kemasan|Pelajari target konsumen & positioning|Catat min. 2 kompetitor|Buat daftar FAQ pembeli|Susun materi dasar live", "Product Knowledge OATCAK"],
+  ["Riset Kompetitor QYOKAZU", "Analisis min. 3 produk kompetitor|Catat harga & variasi|Pelajari strategi promo|Analisis kelebihan & kekurangan|Pelajari cara mereka live|Catat peluang QYOKAZU", "Analisis Kompetitor QYOKAZU"],
+  ["Riset Kompetitor OATCAK", "Analisis min. 3 produk kompetitor|Catat harga, berat, varian|Analisis bundling & promo|Pelajari strategi penjualan|Pelajari sampling/product activation|Catat peluang OATCAK", "Analisis Kompetitor OATCAK"],
+  ["Evaluasi Riset & Peluang", "Lengkapi min. 10 analisis produk/kompetitor|Bandingkan harga & keunggulan|Tentukan produk unggulan tiap brand|Pilih produk potensial untuk campaign|Cari peluang bundling|Serahkan hasil ke Leader", "Market Research Report"],
+  ["Sales Strategy QYOKAZU", "Tentukan produk fokus|Tentukan target konsumen|Tentukan positioning & keunggulan|Tentukan kanal penjualan|Usulkan strategi live|Usulkan campaign marketplace|Usulkan strategi affiliate|Usulkan mekanisme promo|Susun target omzet/transaksi", "Draft Sales Strategy QYOKAZU"],
+  ["Sales Strategy OATCAK", "Tentukan produk fokus|Tentukan target konsumen|Tentukan bundling|Usulkan strategi live|Usulkan sampling & activation|Usulkan strategi affiliate|Usulkan campaign marketplace|Usulkan mekanisme promo|Susun target omzet/transaksi", "Draft Sales Strategy OATCAK"],
+  ["Finalisasi Sales Strategy", "Revisi strategi QYOKAZU|Revisi strategi OATCAK|Lengkapi target omzet & transaksi|Lengkapi strategi per kanal|Tentukan KPI|Serahkan 2 dokumen ke Leader", "2 Dokumen Sales Strategy"],
+  ["Kalender Promosi", "Cek kalender campaign Shopee|Cek kalender campaign Tokopedia|Cek kalender campaign TikTok Shop|Tentukan momentum promo|Tentukan produk fokus tiap campaign|Usulkan bundling, voucher, diskon|Rencanakan live|Rencanakan affiliate|Catat kebutuhan materi promosi|Susun kalender 2 brand", "Draft Kalender Promosi"],
+  ["Finalisasi Kalender", "Revisi kalender|Pastikan jadwal tidak bentrok|Konfirmasi stok ke Core Operations|Minta Finance cek usulan promo|Tentukan materi untuk Creative|Tentukan target omzet/transaksi|Serahkan ke Leader|Kumpulkan 50 kandidat affiliate pertama|Kategorikan per brand|Lengkapi profil kandidat", "Kalender Promosi + 50 Affiliate"],
+  ["Riset Affiliate", "Cari kandidat QYOKAZU|Cari kandidat OATCAK|Cek niche & konten|Cek engagement & kualitas|Cek kecocokan audiens|Update database", "Database Affiliate"],
+  ["Campaign Marketplace QYOKAZU", "Cari campaign Shopee|Cari campaign Tokopedia|Cari campaign TikTok Shop|Catat periode daftar & pelaksanaan|Catat persyaratan|Analisis peluang promo|Kumpulkan min. 5 peluang", "Database Campaign QYOKAZU Tahap 1"],
+  ["Campaign Marketplace OATCAK", "Cari campaign Shopee|Cari campaign Tokopedia|Cari campaign TikTok Shop|Catat periode & persyaratan|Analisis peluang promo|Kumpulkan min. 5 peluang", "Database Campaign OATCAK Tahap 1"],
+  ["Riset Bazaar & Event", "Cari bazar QYOKAZU|Cari bazar OATCAK|Cari event & activation|Catat lokasi & tanggal|Catat biaya booth|Pelajari profil pengunjung|Analisis potensi penjualan|Kumpulkan min. 2 event per brand", "Database Bazaar Tahap 1"],
+  ["Evaluasi Penjualan Mingguan", "Evaluasi hasil live|Catat omzet & transaksi|Analisis produk terlaris|Catat pertanyaan & kendala konsumen|Evaluasi campaign berjalan|Cek progres affiliate|Cek progres campaign|Cek progres event|Buat laporan mingguan", "Weekly Sales Report"],
+  ["Lengkapi Campaign QYOKAZU", "Tambah min. 5 peluang (total 10)|Cek periode & syarat|Catat mekanisme promo|Catat biaya/subsidi|Pilih yang paling potensial|Serahkan database ke Leader", "10 Campaign QYOKAZU"],
+  ["Lengkapi Campaign OATCAK", "Tambah min. 5 peluang (total 10)|Cek periode & syarat|Catat mekanisme promo|Catat biaya/subsidi|Pilih yang paling potensial|Serahkan database ke Leader", "10 Campaign OATCAK"],
+  ["Lengkapi Bazaar & Event", "QYOKAZU jadi min. 5 peluang|OATCAK jadi min. 5 peluang|Catat lokasi, tanggal, biaya|Analisis pengunjung|Analisis potensi penjualan|Bandingkan biaya & peluang|Rekomendasikan event terbaik", "Database 5 Event per Brand"],
+  ["Affiliate & Analisis Performa", "Kumpulkan 50 kandidat tahap kedua|Pastikan 50 QYOKAZU + 50 OATCAK|Kategorikan per brand|Cek kelengkapan profil|Kumpulkan data penjualan|Evaluasi omzet & transaksi|Evaluasi live|Evaluasi campaign|Susun rekomendasi bulan depan", "Database Affiliate Final + Analisis"],
+  ["Laporan Bulanan", "Sales Strategy QYOKAZU selesai|Sales Strategy OATCAK selesai|Kalender promosi selesai|Database kompetitor lengkap|50 affiliate QYOKAZU + 50 OATCAK tersedia|10 campaign per brand|5 event per brand|Rapikan dokumen|Buat laporan pencapaian|Susun prioritas bulan 2", "Monthly Performance Report"]
+];
+
+const ROUTINES = [
+  ["Live Selling 2 Jam", "Cek jadwal & produk|Konfirmasi harga, promo, stok|Cek kamera, lampu, audio, internet|Siapkan rundown|Live 2 jam|Catat viewers & interaksi|Catat klik & transaksi|Catat omzet & produk terlaris|Catat kendala"],
+  ["Evaluasi Live", "Target tercapai?|Produk paling diminati?|Pertanyaan tersering?|Kendala harga/stok/teknis?|Apa yang diperbaiki besok?"],
+  ["Monitoring Marketplace", "Cek performa marketplace|Cek produk naik/turun|Cek status campaign|Pantau affiliate (jika aktif)|Laporkan masalah ke Leader"],
+  ["Laporan Harian", "Isi checklist hari ini|Update progres target|Upload dokumen & riset|Laporkan yang selesai|Sampaikan kendala ke Leader"]
+];
+
+const TARGETS = [
+  { key: "a", label: "Analisis Produk & Kompetitor", max: 10 },
+  { key: "fq", label: "Kandidat Affiliate QYOKAZU", max: 50 },
+  { key: "fo", label: "Kandidat Affiliate OATCAK", max: 50 },
+  { key: "cq", label: "Campaign Marketplace QYOKAZU", max: 10 },
+  { key: "co", label: "Campaign Marketplace OATCAK", max: 10 },
+  { key: "bq", label: "Peluang Bazaar / Event QYOKAZU", max: 5 },
+  { key: "bo", label: "Peluang Bazaar / Event OATCAK", max: 5 }
+];
+
+const FIELD_KEYS = ["bukti", "viewers", "peak", "klik", "komen", "terjual", "trx", "omzet", "live", "kendala"];
+const STORAGE_KEY = "misi_frida_pro_v1";
+const IDB_NAME = "MisiFridaFilesDB";
+const IDB_STORE = "files";
+
+let S = { day: 0, d: {}, t: {} };
+const fileCache = new Map();
+let previewCurrentFile = null;
+let previewWorkbook = null;
+let toastTimer = null;
+
+function openDB() {
+  return new Promise((resolve) => {
+    try {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function storeFile(id, dataUrl) {
+  fileCache.set(id, dataUrl);
+  const db = await openDB();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(dataUrl, id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch (e) { resolve(); }
+  });
+}
+
+async function loadFile(id) {
+  if (fileCache.has(id)) return fileCache.get(id);
+  const db = await openDB();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(id);
+      req.onsuccess = () => {
+        if (req.result) fileCache.set(id, req.result);
+        resolve(req.result || null);
+      };
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function removeFile(id) {
+  fileCache.delete(id);
+  const db = await openDB();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch (e) { resolve(); }
+  });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") S = Object.assign({ day: 0, d: {}, t: {} }, parsed);
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+function getDayState(i) {
+  if (!S.d[i]) S.d[i] = { c: {}, f: {}, files: [] };
+  if (!Array.isArray(S.d[i].files)) S.d[i].files = [];
+  if (!S.d[i].c) S.d[i].c = {};
+  if (!S.d[i].f) S.d[i].f = {};
+  return S.d[i];
+}
+
+function getGroups(i) {
+  return [["Tugas Utama", DAYS[i][1]], ...ROUTINES].map(g => [g[0], g[1].split("|")]);
+}
+
+function dayPct(i) {
+  const groups = getGroups(i);
+  const total = groups.reduce((acc, g) => acc + g[1].length, 0);
+  const checked = Object.values(getDayState(i).c).filter(Boolean).length;
+  return total ? Math.round((checked / total) * 100) : 0;
+}
+
+function hasProof(i) {
+  const x = getDayState(i);
+  return Boolean(x.files.length > 0 || (x.f.bukti || "").trim().length > 0);
+}
+
+function isDayDone(i) {
+  return dayPct(i) === 100 && hasProof(i);
+}
+
+function totalUploadedFiles() {
+  return DAYS.reduce((acc, _, i) => acc + getDayState(i).files.length, 0);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  document.getElementById("toast-text").textContent = msg;
+  el.classList.remove("opacity-0", "translate-y-2");
+  el.classList.add("opacity-100", "translate-y-0");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add("opacity-0", "translate-y-2");
+    el.classList.remove("opacity-100", "translate-y-0");
+  }, 2400);
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function formatBytes(b) {
+  if (!b || b < 1024) return `${b || 0} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+  return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getExt(name) {
+  const p = String(name || "").split(".");
+  return p.length > 1 ? p.pop().toLowerCase() : "";
+}
+
+function extPillClass(ext) {
+  if (["xlsx", "xls", "csv", "ods"].includes(ext)) return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+  if (ext === "pdf") return "bg-rose-50 text-rose-700 border border-rose-200";
+  if (["doc", "docx"].includes(ext)) return "bg-sky-50 text-sky-700 border border-sky-200";
+  if (["png", "jpg", "jpeg", "webp", "gif", "svg"].includes(ext)) return "bg-pink-50 text-pink-700 border border-pink-200";
+  return "bg-[#f8f3f6] text-[#6e5a68] border border-[#e5ced9]";
+}
+
+function dataUrlToBuffer(dataUrl) {
+  const b64 = dataUrl.split(",")[1] || "";
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr.buffer;
+}
+
+function dataUrlToBlob(dataUrl, mimeFallback) {
+  const parts = dataUrl.split(",");
+  const m = parts[0].match(/:(.*?);/);
+  return new Blob([dataUrlToBuffer(dataUrl)], { type: (m && m[1]) || mimeFallback || "application/octet-stream" });
+}
+
+function renderOverallHeader() {
+  const doneDays = DAYS.filter((_, i) => isDayDone(i)).length;
+  document.getElementById("overall-days-text").textContent = `${doneDays} / ${DAYS.length} hari`;
+  document.getElementById("overall-days-bar").style.width = `${Math.round((doneDays / DAYS.length) * 100)}%`;
+  document.getElementById("tab-files-count").textContent = `(${totalUploadedFiles()})`;
+}
+
+function renderDayGrid() {
+  const grid = document.getElementById("day-grid");
+  grid.innerHTML = DAYS.map((_, i) => {
+    const active = i === S.day;
+    const done = isDayDone(i);
+    const p = dayPct(i);
+    let cls = "bg-[#fdf9fb] text-[#4a3644] border-[#f1dce6] hover:border-pink-300";
+    if (active) cls = "bg-pink-700 text-white border-pink-700 shadow-sm";
+    else if (done) cls = "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100/70";
+    else if (p > 0) cls = "bg-pink-50 text-pink-800 border-pink-200 hover:bg-pink-100/70";
+
+    return `
+      <button type="button" data-pick-day="${i}" class="py-2 rounded-xl border text-center transition-colors ${cls}">
+        <span class="block text-xs sm:text-sm font-bold tabular-nums">${done ? "✓ " : ""}${i + 1}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderDayStatus() {
+  const i = S.day;
+  const p = dayPct(i);
+  const done = isDayDone(i);
+  const proofOk = hasProof(i);
+
+  document.getElementById("day-pct-badge").textContent = `${p}%`;
+  document.getElementById("day-bar").style.width = `${p}%`;
+  document.getElementById("day-status-text").textContent = done
+    ? "Misi hari ini sudah tuntas beserta bukti kerjanya."
+    : `${p}% checklist selesai · Bukti kerja ${proofOk ? "sudah diunggah" : "belum diunggah"}.`;
+  renderOverallHeader();
+  renderDayGrid();
+}
+
+function renderDayFiles() {
+  const i = S.day;
+  const files = getDayState(i).files;
+  const wrap = document.getElementById("day-files-list");
+
+  if (!files.length) {
+    wrap.innerHTML = "";
+    return;
+  }
+
+  wrap.innerHTML = files.map((f, idx) => `
+    <div class="flex items-center justify-between gap-2 bg-[#fdf9fb] px-3 py-2.5 rounded-xl border border-pink-100 hover:border-pink-300 transition-colors">
+      <button type="button" data-preview="${i}:${idx}" class="min-w-0 flex-1 flex items-center gap-2.5 text-left">
+        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase shrink-0 ${extPillClass(f.ext)}">${escapeHtml(f.ext || "FILE")}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-xs sm:text-sm font-semibold text-[#221620] hover:text-pink-700 truncate">${escapeHtml(f.name)}</span>
+          <span class="block text-[11px] text-[#6e5a68]">${formatBytes(f.size)} · Klik untuk pratinjau &amp; download</span>
+        </span>
+      </button>
+      <button type="button" data-del-file="${i}:${idx}" aria-label="Hapus file" class="text-[#998492] hover:text-pink-700 font-bold px-2 py-1 shrink-0">×</button>
+    </div>
+  `).join("");
+}
+
+function renderActiveDay() {
+  const i = S.day;
+  const x = getDayState(i);
+  const weekNum = Math.floor(i / 5) + 1;
+
+  document.getElementById("day-kicker").textContent = `Hari ${i + 1} · Minggu ${weekNum}`;
+  document.getElementById("day-title").textContent = DAYS[i][0];
+  document.getElementById("day-output").textContent = DAYS[i][2];
+
+  // Checklist Accordions
+  const groups = getGroups(i);
+  const groupsEl = document.getElementById("checklist-groups");
+  groupsEl.innerHTML = groups.map((g, gi) => {
+    const doneInGroup = g[1].filter((_, ti) => x.c[`${gi}-${ti}`]).length;
+    return `
+      <details class="bg-white rounded-2xl border border-[#f1dce6] card-shadow overflow-hidden" ${gi === 0 ? "open" : ""}>
+        <summary class="px-5 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-pink-50/40 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-sm font-bold text-[#221620]">${g[0]}</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums ${doneInGroup === g[1].length ? "bg-emerald-50 text-emerald-700" : "bg-pink-50 text-pink-800"}">${doneInGroup}/${g[1].length}</span>
+          </div>
+          <svg class="chev w-4 h-4 text-pink-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="px-5 pb-4 pt-1 border-t border-[#f6e8ef] divide-y divide-[#f8eef3]">
+          ${g[1].map((task, ti) => {
+            const key = `${gi}-${ti}`;
+            const checked = Boolean(x.c[key]);
+            return `
+              <label class="flex items-start gap-3 py-2.5 cursor-pointer">
+                <input type="checkbox" data-task-key="${key}" ${checked ? "checked" : ""} class="task-check mt-0.5 w-4 h-4 rounded shrink-0">
+                <span class="text-sm leading-snug ${checked ? "line-through text-[#998492]" : "text-[#352630]"}">${escapeHtml(task)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      </details>
+    `;
+  }).join("");
+
+  // Populate Fields
+  FIELD_KEYS.forEach(k => {
+    const el = document.getElementById(`field-${k}`);
+    if (el) el.value = x.f[k] || "";
+  });
+
+  // Restore Evaluation Box
+  const evalEl = document.getElementById("eval-output");
+  if (x.f.eval) {
+    evalEl.innerHTML = x.f.eval;
+    evalEl.classList.remove("hidden");
+  } else {
+    evalEl.innerHTML = "";
+    evalEl.classList.add("hidden");
+  }
+
+  document.getElementById("report-preview-box").classList.add("hidden");
+  document.getElementById("copy-report-label").textContent = "Salin Laporan Hari Ini untuk Leader";
+
+  renderDayFiles();
+  renderDayStatus();
+}
+
+function renderTargets() {
+  const wrap = document.getElementById("targets-list");
+  wrap.innerHTML = TARGETS.map(t => {
+    const val = Number(S.t[t.key] || 0);
+    const pct = Math.min(100, Math.round((val / t.max) * 100));
+    const reached = val >= t.max;
+    return `
+      <div class="p-3.5 rounded-xl bg-[#fdf9fb] border border-[#f1dce6]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-sm font-semibold text-[#221620]">${t.label}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="number" min="0" inputmode="numeric" data-target-key="${t.key}" value="${val || ""}" placeholder="0"
+              class="w-16 text-right text-xs font-bold px-2 py-1 rounded-lg border border-pink-200 bg-white focus:outline-none focus:border-pink-600 tabular-nums">
+            <span class="text-xs font-semibold ${reached ? "text-emerald-700" : "text-pink-700"} tabular-nums">/ ${t.max}</span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-pink-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-300 ${reached ? "bg-emerald-500" : "bg-pink-600"}" style="width: ${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAllFilesRepo() {
+  const wrap = document.getElementById("all-files-repo");
+  const rows = [];
+  DAYS.forEach((d, i) => {
+    getDayState(i).files.forEach((f, idx) => rows.push({ dayIndex: i, dayTitle: d[0], idx, f }));
+  });
+
+  if (!rows.length) {
+    wrap.innerHTML = `
+      <div class="py-8 text-center">
+        <p class="text-sm font-semibold text-[#3b2936]">Belum ada dokumen yang diunggah</p>
+        <p class="text-xs text-[#6e5a68] mt-1">Unggah file bukti kerja pada tab Misi Harian agar otomatis terkumpul di sini.</p>
+      </div>
+    `;
+    return;
+  }
+
+  wrap.innerHTML = rows.map(r => `
+    <div class="py-3 flex items-center justify-between gap-3">
+      <button type="button" data-preview="${r.dayIndex}:${r.idx}" class="min-w-0 flex-1 text-left flex items-center gap-3 group">
+        <span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase shrink-0 ${extPillClass(r.f.ext)}">${escapeHtml(r.f.ext || "FILE")}</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-800 text-[11px] font-semibold">Hari ${r.dayIndex + 1}</span>
+            <span class="text-sm font-semibold text-[#221620] group-hover:text-pink-700 truncate">${escapeHtml(r.f.name)}</span>
+          </div>
+          <p class="text-xs text-[#6e5a68] mt-0.5">${escapeHtml(r.dayTitle)} · ${formatBytes(r.f.size)}</p>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-preview="${r.dayIndex}:${r.idx}" class="px-2.5 py-1 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 text-xs font-semibold">Pratinjau</button>
+        <button type="button" data-del-file="${r.dayIndex}:${r.idx}" class="text-xs font-medium text-[#998492] hover:text-pink-700 px-1">Hapus</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function handleFilesUpload(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const x = getDayState(S.day);
+
+  for (const file of files) {
+    if (file.size > 20 * 1024 * 1024) {
+      showToast(`${file.name} melebihi batas 20 MB.`);
+      continue;
+    }
+    const dataUrl = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject();
+      r.readAsDataURL(file);
+    }).catch(() => null);
+
+    if (!dataUrl) continue;
+    const id = "mf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    await storeFile(id, dataUrl);
+    x.files.push({
+      id,
+      name: file.name,
+      size: file.size,
+      mime: file.type || "",
+      ext: getExt(file.name),
+      addedAt: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" })
+    });
+  }
+
+  saveState();
+  renderDayFiles();
+  renderAllFilesRepo();
+  renderDayStatus();
+  showToast(files.length > 1 ? `${files.length} file berhasil diunggah.` : "File bukti kerja berhasil diunggah.");
+}
+
+async function deleteUploadedFile(dayIdx, fileIdx) {
+  const x = getDayState(dayIdx);
+  const removed = x.files.splice(fileIdx, 1)[0];
+  if (removed && removed.id) await removeFile(removed.id);
+  saveState();
+  renderDayFiles();
+  renderAllFilesRepo();
+  renderDayStatus();
+  showToast("File dihapus.");
+}
+
+// ==========================================
+// UNIVERSAL IN-APP PREVIEW MODAL
+// ==========================================
+function closePreview() {
+  const m = document.getElementById("preview-modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+  document.getElementById("preview-body").innerHTML = "";
+  document.getElementById("preview-sheet-tabs").classList.add("hidden");
+  document.getElementById("preview-sheet-tabs").innerHTML = "";
+  previewCurrentFile = null;
+  previewWorkbook = null;
+}
+
+function renderSheetTab(sheetName) {
+  if (!previewWorkbook || typeof XLSX === "undefined") return;
+  const html = XLSX.utils.sheet_to_html(previewWorkbook.Sheets[sheetName], { editable: false });
+  document.getElementById("preview-body").innerHTML = `<div class="sheet-preview overflow-auto rounded-xl border border-[#f1dce6] bg-white shadow-sm">${html}</div>`;
+  document.querySelectorAll("[data-sheet-name]").forEach(btn => {
+    const on = btn.dataset.sheetName === sheetName;
+    btn.className = on
+      ? "px-3 py-1 rounded-lg bg-pink-700 text-white text-xs font-semibold shrink-0"
+      : "px-3 py-1 rounded-lg bg-pink-50 text-[#3b2936] hover:bg-pink-100 text-xs font-medium shrink-0";
+  });
+}
+
+async function openPreview(dayIdx, fileIdx) {
+  const item = getDayState(dayIdx).files[fileIdx];
+  if (!item) return;
+
+  const modal = document.getElementById("preview-modal");
+  const bodyEl = document.getElementById("preview-body");
+  const tabsEl = document.getElementById("preview-sheet-tabs");
+
+  document.getElementById("preview-title").textContent = item.name;
+  document.getElementById("preview-meta").textContent = `Hari ${dayIdx + 1} · ${formatBytes(item.size)} · ${item.addedAt || "hari ini"}`;
+  document.getElementById("preview-ext-badge").textContent = (item.ext || "FILE").toUpperCase();
+  tabsEl.classList.add("hidden");
+  tabsEl.innerHTML = "";
+  bodyEl.innerHTML = `<div class="py-12 text-center text-sm text-[#6e5a68]">Memuat pratinjau dokumen...</div>`;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  const dataUrl = await loadFile(item.id);
+  if (!dataUrl) {
+    previewCurrentFile = null;
+    bodyEl.innerHTML = `<div class="py-10 text-center text-sm text-[#6e5a68]">File tidak ditemukan di penyimpanan browser ini.</div>`;
+    return;
+  }
+
+  previewCurrentFile = { item, dataUrl };
+  const ext = (item.ext || "").toLowerCase();
+  const mime = (item.mime || "").toLowerCase();
+
+  // 1. Image
+  if (mime.startsWith("image/") || ["png", "jpg", "jpeg", "webp", "gif", "svg"].includes(ext)) {
+    bodyEl.innerHTML = `<div class="flex items-center justify-center min-h-[240px]"><img src="${dataUrl}" alt="${escapeHtml(item.name)}" class="max-w-full max-h-[70vh] rounded-xl border border-[#f1dce6] shadow-sm bg-white"></div>`;
+    return;
+  }
+
+  // 2. PDF via PDF.js
+  if ((ext === "pdf" || mime === "application/pdf") && typeof pdfjsLib !== "undefined") {
+    try {
+      const pdf = await pdfjsLib.getDocument({ data: dataUrlToBuffer(dataUrl) }).promise;
+      bodyEl.innerHTML = `<div id="pdf-wrap" class="space-y-4 flex flex-col items-center"></div>`;
+      const pdfWrap = document.getElementById("pdf-wrap");
+      const maxP = Math.min(pdf.numPages, 25);
+      for (let p = 1; p <= maxP; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 1.4 });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        canvas.className = "max-w-full h-auto rounded-xl border border-[#f1dce6] shadow-sm bg-white";
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        pdfWrap.appendChild(canvas);
+      }
+      if (pdf.numPages > maxP) {
+        const note = document.createElement("p");
+        note.className = "text-xs text-[#6e5a68] text-center pt-1";
+        note.textContent = `Menampilkan ${maxP} dari ${pdf.numPages} halaman. Klik Download untuk dokumen lengkap.`;
+        pdfWrap.appendChild(note);
+      }
+      return;
+    } catch (e) {}
+  }
+
+  // 3. Excel / CSV via SheetJS
+  if (["xlsx", "xls", "csv", "ods"].includes(ext) && typeof XLSX !== "undefined") {
+    try {
+      previewWorkbook = XLSX.read(dataUrlToBuffer(dataUrl), { type: "array" });
+      const names = previewWorkbook.SheetNames || [];
+      if (names.length) {
+        if (names.length > 1) {
+          tabsEl.classList.remove("hidden");
+          tabsEl.innerHTML = names.map(n => `<button type="button" data-sheet-name="${escapeHtml(n)}" class="px-3 py-1 rounded-lg bg-pink-50 text-[#3b2936] text-xs font-medium shrink-0">${escapeHtml(n)}</button>`).join("");
+        }
+        renderSheetTab(names[0]);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  // 4. Word .docx via Mammoth
+  if (ext === "docx" && typeof mammoth !== "undefined") {
+    try {
+      const res = await mammoth.convertToHtml({ arrayBuffer: dataUrlToBuffer(dataUrl) });
+      bodyEl.innerHTML = `<div class="docx-preview bg-white rounded-xl border border-[#f1dce6] p-5 sm:p-8 shadow-sm max-w-3xl mx-auto">${res.value || "<p>Dokumen kosong.</p>"}</div>`;
+      return;
+    } catch (e) {}
+  }
+
+  // 5. Text / JSON / Markdown
+  if (mime.startsWith("text/") || ["txt", "md", "json", "log"].includes(ext)) {
+    try {
+      const txt = new TextDecoder("utf-8").decode(dataUrlToBuffer(dataUrl));
+      bodyEl.innerHTML = `<pre class="bg-white rounded-xl border border-[#f1dce6] p-4 text-xs sm:text-sm text-[#221620] overflow-auto whitespace-pre-wrap leading-relaxed">${escapeHtml(txt)}</pre>`;
+      return;
+    } catch (e) {}
+  }
+
+  // 6. Fallback
+  bodyEl.innerHTML = `
+    <div class="py-12 text-center max-w-md mx-auto bg-white rounded-2xl border border-[#f1dce6] p-6">
+      <div class="w-12 h-12 mx-auto rounded-xl bg-pink-50 border border-pink-200 text-pink-700 flex items-center justify-center mb-3 font-bold text-xs uppercase">${escapeHtml(ext || "FILE")}</div>
+      <p class="text-sm font-bold text-[#221620]">${escapeHtml(item.name)}</p>
+      <p class="text-xs text-[#6e5a68] mt-1.5">Pratinjau langsung belum tersedia untuk format ini. Klik <strong>Download</strong> di kanan atas untuk membuka file.</p>
+    </div>
+  `;
+}
+
+function downloadPreviewFile() {
+  if (!previewCurrentFile) return;
+  const { item, dataUrl } = previewCurrentFile;
+  const blob = dataUrlToBlob(dataUrl, item.mime);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = item.name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ==========================================
+// LIVE METRICS ANALYZER & DAILY REPORT COPY
+// ==========================================
+function evaluateLiveMetrics() {
+  const x = getDayState(S.day);
+  const num = k => Number(String(x.f[k] || "").replace(/\D/g, "")) || 0;
+  const viewers = num("viewers");
+  const klik = num("klik");
+  const trx = num("trx");
+  const omzet = num("omzet");
+  const komen = num("komen");
+
+  const evalEl = document.getElementById("eval-output");
+  if (!viewers) {
+    evalEl.innerHTML = `<p class="text-pink-800 font-medium">Isi data <strong>Viewers</strong> terlebih dahulu untuk menghitung rasio live hari ini.</p>`;
+    evalEl.classList.remove("hidden");
+    return;
+  }
+
+  const ctr = ((klik / viewers) * 100).toFixed(1);
+  const cr = klik ? ((trx / klik) * 100).toFixed(1) : "0.0";
+  const aov = trx ? "Rp" + Math.round(omzet / trx).toLocaleString("id-ID") : "-";
+
+  const notes = [];
+  if (klik === 0) {
+    notes.push("Belum ada klik produk tercatat — ulangi ajakan cek keranjang kuning setiap 5–10 menit.");
+  } else if (Number(ctr) < 5) {
+    notes.push("Rasio klik per viewer masih bisa ditingkatkan dengan demo produk lebih dekat (tes tekstur QYOKAZU / kerenyahan OATCAK).");
+  } else {
+    notes.push("Minat klik produk dari penonton sudah cukup aktif — pertahankan hook pembuka dan demo produk.");
+  }
+
+  if (klik > 0 && trx === 0) {
+    notes.push("Sudah ada klik tapi belum jadi pesanan — cek kembali kejelasan promo/voucher dan jawab FAQ harga atau pengiriman.");
+  } else if (trx > 0) {
+    notes.push(`Rata-rata nilai pesanan saat ini ${aov} — coba tawarkan opsi bundling agar nilai keranjang makin optimal.`);
+  }
+
+  if (komen === 0) {
+    notes.push("Pancing interaksi dengan pertanyaan ringan di awal sesi agar penonton ikut berkomentar.");
+  }
+
+  const html = `
+    <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="rounded-lg bg-[#fdf2f8] p-2">
+        <span class="block text-[10px] text-[#6e5a68] uppercase font-semibold">Klik / Viewer</span>
+        <strong class="text-sm text-pink-800 tabular-nums">${ctr}%</strong>
+      </div>
+      <div class="rounded-lg bg-[#fdf2f8] p-2">
+        <span class="block text-[10px] text-[#6e5a68] uppercase font-semibold">Order / Klik</span>
+        <strong class="text-sm text-pink-800 tabular-nums">${cr}%</strong>
+      </div>
+      <div class="rounded-lg bg-[#fdf2f8] p-2">
+        <span class="block text-[10px] text-[#6e5a68] uppercase font-semibold">Rata-rata Order</span>
+        <strong class="text-sm text-pink-800 tabular-nums">${aov}</strong>
+      </div>
+    </div>
+    <ul class="space-y-1 text-xs text-[#4a3644] pt-1">
+      ${notes.map(n => `<li>• ${escapeHtml(n)}</li>`).join("")}
+    </ul>
+  `;
+
+  x.f.eval = html;
+  x.f.evalText = `Klik/Viewer: ${ctr}% | Order/Klik: ${cr}% | Rata-rata Order: ${aov}`;
+  saveState();
+  evalEl.innerHTML = html;
+  evalEl.classList.remove("hidden");
+}
+
+function copyDailyReport() {
+  const i = S.day;
+  const x = getDayState(i);
+  const allTasks = getGroups(i).flatMap((g, gi) => g[1].map((t, ti) => ({ text: t, done: Boolean(x.c[`${gi}-${ti}`]), group: g[0] })));
+  const doneList = allTasks.filter(t => t.done).map(t => `- ${t.text} (${t.group})`).join("\n") || "-";
+  const pendingList = allTasks.filter(t => !t.done).map(t => `- ${t.text} (${t.group})`).join("\n") || "-";
+  const fileNames = x.files.map(f => f.name).join(", ") || "-";
+
+  const txt = [
+    "DAILY REPORT FRIDA — TEAM INFLUENCE",
+    `Tanggal: ${new Date().toLocaleDateString("id-ID")}`,
+    `Hari ${i + 1}: ${DAYS[i][0]} (${dayPct(i)}%)`,
+    "",
+    "SELESAI:",
+    doneList,
+    "",
+    "BELUM SELESAI:",
+    pendingList,
+    "",
+    `Ringkasan Kerja: ${x.f.bukti || "-"}`,
+    `File Bukti (${x.files.length}): ${fileNames}`,
+    `Data Live: Viewers ${x.f.viewers || 0} | Peak ${x.f.peak || 0} | Klik ${x.f.klik || 0} | Komen ${x.f.komen || 0} | Terjual ${x.f.terjual || 0} | Pesanan ${x.f.trx || 0} | Omzet Rp${x.f.omzet || 0}`,
+    `Catatan Live: ${x.f.live || "-"}`,
+    `Kendala & Rencana Besok: ${x.f.kendala || "-"}`,
+    `Rasio Live: ${x.f.evalText || "-"}`,
+    "",
+    "PROGRES TARGET BULAN 1:",
+    ...TARGETS.map(t => `- ${t.label}: ${Number(S.t[t.key] || 0)}/${t.max}`)
+  ].join("\n");
+
+  const box = document.getElementById("report-preview-box");
+  box.value = txt;
+  box.classList.remove("hidden");
+  box.select();
+
+  const onCopied = () => {
+    document.getElementById("copy-report-label").textContent = "Tersalin — Siap Kirim ke Leader";
+    showToast("Laporan harian tersalin ke clipboard.");
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(onCopied, () => {
+      try { document.execCommand("copy"); onCopied(); } catch (e) {}
+    });
+  } else {
+    try { document.execCommand("copy"); onCopied(); } catch (e) {}
+  }
+}
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+function switchTab(tab) {
+  const isDaily = tab === "daily";
+  document.getElementById("view-daily").classList.toggle("hidden", !isDaily);
+  document.getElementById("view-targets").classList.toggle("hidden", isDaily);
+
+  const b1 = document.getElementById("tab-daily");
+  const b2 = document.getElementById("tab-targets");
+  if (isDaily) {
+    b1.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-pink-700 text-white";
+    b2.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[#6e5a68] hover:bg-pink-50";
+  } else {
+    b2.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-pink-700 text-white";
+    b1.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[#6e5a68] hover:bg-pink-50";
+    renderTargets();
+    renderAllFilesRepo();
+  }
+}
+
+document.getElementById("tab-daily").addEventListener("click", () => switchTab("daily"));
+document.getElementById("tab-targets").addEventListener("click", () => switchTab("targets"));
+
+document.getElementById("day-grid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-pick-day]");
+  if (!btn) return;
+  S.day = Number(btn.dataset.pickDay);
+  saveState();
+  renderActiveDay();
+});
+
+document.getElementById("checklist-groups").addEventListener("change", (e) => {
+  const cb = e.target.closest("[data-task-key]");
+  if (!cb) return;
+  const x = getDayState(S.day);
+  x.c[cb.dataset.taskKey] = cb.checked;
+  saveState();
+  renderActiveDay();
+});
+
+FIELD_KEYS.forEach(k => {
+  const el = document.getElementById(`field-${k}`);
+  if (!el) return;
+  el.addEventListener("input", () => {
+    const x = getDayState(S.day);
+    x.f[k] = el.value;
+    saveState();
+    renderDayStatus();
+  });
+});
+
+// File Upload & Drag-Drop
+document.getElementById("file-upload-input").addEventListener("change", (e) => {
+  handleFilesUpload(e.target.files);
+  e.target.value = "";
+});
+
+const dz = document.getElementById("day-dropzone");
+dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag-over"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag-over"));
+dz.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dz.classList.remove("drag-over");
+  if (e.dataTransfer && e.dataTransfer.files) handleFilesUpload(e.dataTransfer.files);
+});
+
+// Preview & Delete Delegation (Day List + Repo)
+document.addEventListener("click", (e) => {
+  const pv = e.target.closest("[data-preview]");
+  if (pv) {
+    const [di, fi] = pv.dataset.preview.split(":").map(Number);
+    openPreview(di, fi);
+    return;
+  }
+  const del = e.target.closest("[data-del-file]");
+  if (del) {
+    const [di, fi] = del.dataset.delFile.split(":").map(Number);
+    deleteUploadedFile(di, fi);
+  }
+});
+
+// Target Counters Delegation
+document.getElementById("targets-list").addEventListener("input", (e) => {
+  const inp = e.target.closest("[data-target-key]");
+  if (!inp) return;
+  S.t[inp.dataset.targetKey] = Math.max(0, Number(inp.value) || 0);
+  saveState();
+  renderTargets();
+});
+
+// Eval & Copy Report
+document.getElementById("btn-eval-live").addEventListener("click", evaluateLiveMetrics);
+document.getElementById("btn-copy-report").addEventListener("click", copyDailyReport);
+
+// Preview Modal Controls
+document.getElementById("btn-preview-close").addEventListener("click", closePreview);
+document.getElementById("btn-preview-download").addEventListener("click", downloadPreviewFile);
+document.getElementById("preview-modal").addEventListener("click", (e) => {
+  if (e.target.id === "preview-modal") closePreview();
+});
+document.getElementById("preview-sheet-tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-sheet-name]");
+  if (btn) renderSheetTab(btn.dataset.sheetName);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePreview();
+});
+
+// Export / Import Backup
+document.getElementById("btn-export").addEventListener("click", async () => {
+  const filesBundle = {};
+  for (let i = 0; i < DAYS.length; i++) {
+    for (const f of getDayState(i).files) {
+      const dataUrl = await loadFile(f.id);
+      if (dataUrl) filesBundle[f.id] = dataUrl;
+    }
+  }
+  const blob = new Blob([JSON.stringify({ version: 1, state: S, files: filesBundle })], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "backup-misi-harian-frida.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Backup progres & dokumen berhasil diunduh.");
+});
+
+document.getElementById("input-import").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      const nextS = parsed.state || parsed;
+      if (nextS && typeof nextS === "object" && nextS.d) {
+        if (parsed.files && typeof parsed.files === "object") {
+          for (const [id, dataUrl] of Object.entries(parsed.files)) {
+            await storeFile(id, dataUrl);
+          }
+        }
+        S = Object.assign({ day: 0, d: {}, t: {} }, nextS);
+        saveState();
+        renderActiveDay();
+        renderTargets();
+        renderAllFilesRepo();
+        showToast("Backup progres & dokumen berhasil dimuat.");
+      } else {
+        showToast("Format file backup tidak valid.");
+      }
+    } catch (err) {
+      showToast("Gagal membaca file backup.");
+    }
+  };
+  r.readAsText(file);
+  e.target.value = "";
+});
+
+loadState();
+renderActiveDay();
+renderTargets();
+renderAllFilesRepo();
+</script>
+</body>
+</html>
